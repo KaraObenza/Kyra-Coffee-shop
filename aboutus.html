@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us Kylyn Cofe</title>
+    <link rel="stylesheet" href="aboutus.css">
+    <style>
+        .loader-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #eee; display: flex; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity .5s ease, visibility .5s ease;
+        }
+        .loader-overlay.hide { opacity: 0; visibility: hidden; }
+
+        .loader { width: 100px; height: 100px; position: relative; animation: shake 3s infinite ease-in-out; }
+        .cup {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 30px; background-color: #5b4022cb; border: 1px solid #2e2e2e;
+            border-radius: 3px 3px 10px 10px; z-index: 1; animation: cupPulse 6s infinite ease-in-out;
+        }
+        .cup::before {
+            content: ""; position: absolute; bottom: -5px; width: calc(100% - 2px); height: 6px;
+            background: #5b4022cb; border: 1px solid #2e2e2e; border-top: none;
+            border-radius: 50%; z-index: -1; animation: cupPulse 6s infinite ease-in-out;
+        }
+        .cup::after {
+            content: ""; position: absolute; top: -2px; left: 1px; width: calc(100% - 2px);
+            height: 4px; background: #da8920ca; border: 1px solid #2e2e2e;
+            border-radius: 50%; animation: coffeeGlow 6s infinite ease-in-out;
+        }
+        .cup-handle {
+            position: absolute; top: 5px; right: -10px; width: 10px; height: 15px;
+            border: 2px solid #2e2e2e; border-left: none; border-radius: 0 10px 10px 0; background: transparent;
+        }
+        .smoke {
+            position: absolute; bottom: 100%; left: 50%; width: 10px; height: 25px;
+            background: rgba(72, 67, 67, 0.501); border-radius: 50%;
+            transform: translateX(-50%); animation: rise 3s infinite ease-in-out; filter: blur(8px);
+        }
+        .smoke.one { animation-delay: 0s; }
+        .smoke.two { animation-delay: 0.8s; }
+        .smoke.three { animation-delay: 1.6s; }
+        .load {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            font-size: 12px; color: #2e2e2e; opacity: 0.6;
+        }
+        @keyframes rise {
+            0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; }
+            30% { opacity: 0.7; } 60% { opacity: 0.4; }
+            100% { transform: translate(-50%, -120px) scale(1); opacity: 0; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(0); }
+            25% { transform: translateX(-4px) translateY(-2px) rotate(-2deg); }
+            50% { transform: translateX(0) translateY(0) rotate(0); }
+            75% { transform: translateX(4px) translateY(-2px) rotate(2deg); }
+        }
+        @keyframes cupPulse {
+            0%, 100% { background-color: #5b4022cb; }
+            50% { background-color: #f5f5f5bd; }
+        }
+        @keyframes coffeeGlow {
+            0%, 100% { background: #da8920ca; }
+            50% { background: #fed197d5; }
+        }
+    </style>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader">
+            <div class="cup">
+                <div class="cup-handle"></div>
+                <div class="smoke one"></div>
+                <div class="smoke two"></div>
+                <div class="smoke three"></div>
+            </div>
+            <div class="load">Loading...</div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="cover cover-left"></div>
+        <div class="cover cover-right"></div>
+
+        <div class="book">
+
+            <div class="book-page page-left">
+                <div class="profile-page">
+                    <img src="./Screenshot_20260304_232812_com_tayasui_sketches_MainActivity-removebg-preview.png" alt="">
+                    <h1>Kylyn Café</h1>
+                    <h3>24/7 Food & Beverage Café</h3>
+
+                    <div class="social-media">
+                        <a href="https://www.facebook.com/kylyn.cafe" target="_blank" rel="noopener noreferrer"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-gmail'></i></a>
+                        <a href="https://www.instagram.com/KyLynCafe00" target="_blank" rel="noopener noreferrer"><i class='bx bxl-instagram-alt'></i></a>
+                    </div>
+
+                    <p>Hi! Welcome to Kylyn Café. Founded in January 2025 out of a true passion for coffee, we serve trendy, delicious, Instagrammable, and budget-friendly food and drinks 24/7. Named after my two daughter, Kyra and Ashlyn, we treat every customer like family.</p>
+
+                    <div class="btn-box">
+                        <a href="./index.html" class="btn">Back to home</a>
+                        <a href="./login.html" class="btn contact-me">Log in now</a>
+                    </div>
+                </div>
+            </div>
+
+        
+            <div class="book-page page-right turn" id="turn-1">
+
+                <div class="page-front">
+                    <h1 class="title">Business Highlights</h1>
+
+                        <div class="workeduc-box">
+                            <div class="workeduc-content">
+                                <span class="year"><i class='bx bxs-calendar'></i>January 2025</span>
+                                <h3>Grand Opening & Foundation</h3>
+                                <p>Started from a love for coffee and self-taught brewing techniques. Opened 24/7 to bring quality, affordable drinks to the community.</p>
+                            </div>
+
+                            <div class="workeduc-content">
+                                <span class="year"><i class='bx bxs-calendar'></i>2025 - Present</span>
+                            
+                                <h3>Menu Expansion</h3>
+                                <p>Added a wide variety of meals, snacks, fruit teas, sodas, and espresso-based beverages to cater to all tastes.</p>
+                            </div>
+
+                            <div class="workeduc-content">
+                                <span class="year"><i class='bx bxs-calendar'></i>Community Loyalty</span>
+                                <h3>Customer Care & Special Promos</h3>
+                                
+                                <p>Giving back through seasonal promos and freebies during special occasions like Valentine's Day and Mother's Day.</p>
+                            </div>
+                        </div>
+
+
+                    <span class="number-page">1</span>
+
+
+                    <span class="nextprev-btn" data-page="turn-1">
+                        <i class="bx bx-chevron-right"></i>
+                    </span>
+                </div>
+
+                <div class="page-back">
+                    <h1 class="title">Our Journey</h1>
+
+                    <div class="workeduc-box">
+                            <div class="workeduc-content">
+                                <span class="year"><i class='bx bxs-calendar'></i>January 2025</span>
+                                <h3>The Inspiration</h3>
+                                <p>Driven by a passion for coffee and family, Kylyn Café was officially named after Kyra and Ashlyn.</p>
+                            </div>
+
+                            <div class="workeduc-content">
+                                <span class="year"><i class='bx bxs-calendar'></i>First 2 Months</span>
+                            
+                                <h3>Rapid Growth & Return on Investment</h3>
+                                <p>Successfully broke even within two months through strong word-of-mouth and daily walk-in & online sales.</p>
+                            </div>
+
+                            <div class="workeduc-content">
+                                <span class="year"><i class='bx bxs-calendar'></i>2026 & Beyond</span>
+                                <h3>Continuous Innovation</h3>
+                                
+                                <p>Expanding the food menu with exciting new offerings like Takoyaki and Shawarma.</p>
+                            </div>
+                        </div>
+
+                    <span class="number-page">2</span>
+
+
+                    <span class="nextprev-btn back" data-page="turn-1">
+                        <i class="bx bx-chevron-left"></i>
+                    </span>
+                </div>
+            </div>
+
+
+
+
+            <!--page 3 to 4-->
+            <div class="book-page page-right turn" id="turn-2">
+                <!--page 3 muna-->
+                <div class="page-front">
+                    <h1 class="title">What We Offer</h1>
+
+                    <div class="service-box">
+                        <div class="service-content">
+                            <i class='bx bx-coffee'></i>
+                            <h3>Espresso & Coffee</h3>
+                            <p>Rich and freshly brewed coffee offerings, including our crowd-favorite Spanish Latte and Caramel Macchiato.</p>
+                            <a href="guest_menu.html?category=Coffee" class="btn">View Coffee</a>
+                        </div>
+
+                        <div class="service-content">
+                            <i class='bx bx-drink'></i>
+                            <h3>Milk Teas & Shakes</h3>
+                            <p>Creamy milk teas, fruit sodas, fruit teas, and shakes in flavors like Matcha, Dark Chocolate, and Strawberry.</p>
+                            <a href="guest_menu.html?category=Milk Tea" class="btn">View Drinks</a>
+                        </div>
+
+                        <div class="service-content">
+                            <i class='bx bx-restaurant'></i>
+                            <h3>Meals & Snacks</h3>
+                            <p>Delicious options ranging from Silog meals, Burgers, Footlongs, and Waffles to Pancit Canton and Fried Noodles.</p>
+                            <a href="guest_menu.html?category=Snacks" class="btn">View Snacks</a>
+                        </div>
+
+                        <div class="service-content">
+                            <i class='bx bx-bowl-rice'></i>
+                            <h3>Street Food & Sides</h3>
+                            <p>Affordable favorite local bites such as Cheesy Nachos, Cheesy Potato Fries, and street-food skewers (Tuhog-Tuhog).</p>
+                            <a href="guest_menu.html?category=all" class="btn">View More</a>
+                        </div>
+                    </div>
+
+                     <span class="number-page">3</span>
+
+
+                    <span class="nextprev-btn" data-page="turn-2">
+                        <i class="bx bx-chevron-right"></i>
+                    </span>
+                </div>
+
+                <!--page 4 naman-->
+                <div class="page-back">
+                    <h1 class="title">Best Sellers</h1>
+
+                    <div class="skills-box">
+                        <div class="skills-content">
+                            <h3>Milk Tea & Shakes</h3>
+                            <div class="content">
+                                <span><i class='bx bx-drink'></i>Matcha</span>
+                                <span><i class='bx bx-drink'></i>Dark Chocolate</span>
+                                <span><i class='bx bx-drink'></i>Choco Hot Fudge</span>
+                                <span><i class='bx bx-drink'></i>Cookies & Cream</span>
+                            </div>
+                        </div>
+
+                        <div class="skills-content">
+                            <h3>Coffee & Fruit Teas</h3>
+                            <div class="content">
+                                <span><i class='bx bx-coffee'></i>Spanish Latte</span>
+                                <span><i class='bx bx-coffee-togo'></i>Caramel Macchiato</span>
+                                <span><i class='bx bx-drink'></i>Lychee Fruit Soda</span>
+                                <span><i class='bx bx-drink'></i>Green Apple Soda</span>
+                            </div>
+                        </div>
+
+                        <div class="skills-content">
+                            <h3>Popular Food Items</h3>
+                            <div class="content">
+                                <span><i class='bx bxs-bowl-hot'></i>Fried Noodles</span>
+                                <span><i class='bx bxs-dish'></i>Cheesy Potato Fries</span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <span class="number-page">4</span>
+
+                    <span class="nextprev-btn back" data-page="turn-2">
+                        <i class="bx bx-chevron-left"></i>
+                    </span>
+                </div>
+            </div>
+
+
+
+
+            <!-- page 5 tsaka 6-->
+             <div class="book-page page-right turn" id="turn-3">
+                <!--page 5-->
+                <div class="page-front">
+                    <h1 class="title">Where is our store?</h1>
+
+                    <div class="portfolio-box">
+                        <div class="img-box">
+                             <iframe src="https://www.google.com/maps/embed?pb=!4v1790241226731!6m8!1m7!1svr2X6odH-24Ysv3ib0Tbiw!2m2!1d14.75265396582039!2d121.1490232859357!3f105.98!4f-14.469999999999999!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                       
+                        <div class="info-box">
+                        <div class="info-title">     
+                            <h3>Blk 32 lot 2 southville 8b San Isidro, Rodriguez, Philippines</h3>
+                            <a href="https://maps.app.goo.gl/aXifuaD9rctRLZDk9" target="_blank" rel="noopener noreferrer">View on Google Maps<i class='bx bx-link-external'></i></a>
+                        </div>
+                        <p>Visit us in person!</p>
+                       
+                        <p>Our café is open 24/7 for walk-in customers. We also have a doorbell outside that you can ring anytime for quick ordering.</p>
+                    </div>
+
+                    <div class="btn-box">
+                        <a href="login.html" class="btn">Sign in Now!</a>
+                        <a href="guest_menu.html" class="btn">Full Menu</a>
+                    </div>
+                    </div>
+
+                    <span class="number-page">5</span>
+
+
+                    <span class="nextprev-btn" data-page="turn-3">
+                        <i class="bx bx-chevron-right"></i>
+                    </span>
+                </div>
+
+                                <!--page 6-->
+                <div class="page-back">
+                    <h1 class="title">Vision and Mission</h1>
+
+                    <div class="vm-box">
+                        <!-- MISSION -->
+                        <div class="vm-content">
+                            <div class="vm-header">
+                                <i class='bx bx-target-lock'></i>
+                                <h3>Mission</h3>
+                            </div>
+                            <p>Our mission is to serve quality coffee and delicious food that creates a distinct experience for our customers. We aim to provide friendly service and a comfortable atmosphere. We strive to give our customers an experience they will want to return to. We strive to be successful and maintain an upward momentum when it comes to our growth.</p>
+                        </div>
+
+                        <!-- VISION -->
+                        <div class="vm-content">
+                            <div class="vm-header">
+                                <i class='bx bx-show'></i>
+                                <h3>Vision</h3>
+                            </div>
+                            <p>Our vision is to be a favorite café in the community where people can enjoy good food and coffee. We aim to share coffee made with passion, using our own carefully crafted blend that reflects the owners' love for coffee. We want to provide fast and good quality service.</p>
+                        </div>
+                    </div>
+
+                    <span class="number-page">6</span>
+
+                    <span class="nextprev-btn back" data-page="turn-3">
+                        <i class="bx bx-chevron-left"></i>
+                    </span>
+
+                    <a href="#" class="back-profile">
+                        <p>Page1</p>
+                        <i class="bx bx-book-open"></i>
+                    </a>
+                </div>
+             </div>
+
+        </div>
+    </div>
+
+
+
+    
+<script  src="./aboutus.js"></script>
+<script> 
+window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loaderOverlay').classList.add('hide');
+            }, 1200);
+        });
+</script>
+
+</body>
+
+</html>

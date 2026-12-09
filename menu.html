@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Menu - Kylyn Café</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notification.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --main-color: #CEB180;
+            --yellow: yellow;
+            --dark: #161515;
+            --bg: #f5f5f5;
+            --text: #333;
+            --gray: #777;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; outline: none; border: none; text-decoration: none; }
+        body { background: var(--bg); color: var(--text); }
+        html { font-size: 62.5%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+        section { padding: 2rem 9%; }
+
+        /* ================= HEADER ================= */
+        header.cust-header {
+            background: var(--dark); padding: 2rem 9%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 .5rem 1rem rgba(0,0,0,0.5);
+        }
+
+        header.cust-header .logo { font-size: 3rem; font-weight: 700; color: rgb(255, 250, 160); }
+        header.cust-header .logo span { color: var(--main-color); }
+
+        header #toggler { display: none; }
+        header .fa-bars { font-size: 3rem; color: var(--main-color); border-radius: .5rem; padding: .5rem .5rem; cursor: pointer; border: .1rem solid rgba(255, 255, 255, 0.3); display: none; }
+
+        .cust-nav { display: flex; align-items: center; gap: 2rem; }
+        .cust-nav a { font-size: 2rem; color: var(--main-color); display: flex; align-items: center; gap: 0.5rem; position: relative; }
+        .cust-nav a:hover, .cust-nav a.active { color: var(--yellow); }
+        
+        /* NOTIF BADGE STYLE */
+        .nav-badge { position: absolute; top: -5px; right: -10px; background: #e74c3c; color: #fff; font-size: 1.2rem; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        .cust-actions { display: flex; align-items: center; gap: 1.5rem; }
+        .cart-icon { position: relative; font-size: 2.5rem; color: var(--main-color); }
+        .cart-icon:hover { color: var(--yellow); }
+        .cart-badge { position: absolute; top: -5px; right: -10px; background: #e74c3c; color: #fff; font-size: 1.2rem; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .logout-btn { font-size: 2.5rem; color: var(--main-color); background: none; cursor: pointer; }
+        .logout-btn:hover { color: var(--yellow); }
+
+        /* ================= BACK BUTTON ================= */
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; margin: 20px 9% 0; color: var(--text); text-decoration: none; font-weight: 600; font-size: 1.5rem; transition: 0.3s; }
+        .back-btn:hover { color: var(--main-color); }
+
+        /* ================= MENU SECTION & GRID ================= */
+        .menu-section { padding: 20px 9% 60px; }
+        .menu-section h2 { text-align: center; font-size: 3.2rem; color: var(--text); margin-bottom: 30px; text-transform: capitalize; }
+
+        /* ================= CATEGORY TABS ================= */
+        .category-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 3rem; }
+        .category-tabs a { display: inline-block; padding: 1rem 2rem; background: #fff; border-radius: 3rem; font-size: 1.5rem; font-weight: 600; color: var(--text); border: 2px solid transparent; transition: 0.3s; box-shadow: 0 0.2rem 0.5rem rgba(0,0,0,.05); cursor: pointer; }
+        .category-tabs a:hover { border-color: var(--main-color); color: var(--main-color); }
+        .category-tabs a.active { background: var(--main-color); color: #fff; box-shadow: 0 0.5rem 1.5rem rgba(206, 177, 128, 0.4); }
+        
+        /* PROMO TAB SPECIAL STYLE */
+        .category-tabs a.promo-tab { border: 2px solid #e74c3c; color: #e74c3c; }
+        .category-tabs a.promo-tab.active { background: #e74c3c; color: #fff; border-color: #e74c3c; box-shadow: 0 0.5rem 1.5rem rgba(231, 76, 60, 0.4); }
+
+        /* ================= SEARCH & SORT BAR ================= */
+        .menu-toolbar { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+        .search-wrapper { position: relative; flex: 1; min-width: 220px; max-width: 400px; }
+        .search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #999; font-size: 18px; pointer-events: none; }
+        .search-input { width: 100%; padding: 12px 40px 12px 45px; border: 1px solid #ddd; border-radius: 30px; font-size: 1.4rem; font-family: inherit; background: #fff; outline: none; transition: 0.3s; }
+        .search-input:focus { border-color: var(--main-color); box-shadow: 0 0 0 3px rgba(206, 177, 128, 0.15); }
+        .search-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #999; cursor: pointer; font-size: 18px; display: none; }
+        .search-clear.show { display: block; }
+
+        .sort-wrapper { display: flex; align-items: center; gap: 8px; }
+        .sort-wrapper label { font-size: 1.3rem; color: var(--gray); font-weight: 600; }
+        .sort-select { padding: 12px 35px 12px 15px; border: 1px solid #ddd; border-radius: 30px; font-size: 1.4rem; font-family: inherit; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 15px center; background-size: 14px; appearance: none; -webkit-appearance: none; cursor: pointer; outline: none; transition: 0.3s; }
+
+        /* RESULTS INFO */
+        .results-info { font-size: 1.4rem; color: var(--gray); margin-bottom: 20px; padding: 0 5px; }
+        .results-info strong { color: var(--text); }
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #999; }
+        .no-results i { font-size: 60px; color: #ddd; margin-bottom: 15px; display: block; }
+        .no-results h3 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+        .no-results p { font-size: 14px; }
+
+        .product-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+
+        /* PRODUCT CARD */
+        .product-box { background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s ease; }
+        .product-box:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+
+        .discount { position: absolute; top: 10px; left: 10px; background: #e74c3c; color: #fff; padding: 4px 10px; font-size: 12px; font-weight: 700; border-radius: 20px; z-index: 10; }
+        .product-box .image { position: relative; text-align: center; height: 180px; padding: 15px; overflow: hidden; background: #fafafa; display: flex; align-items: center; justify-content: center; }
+        .product-box .image img { max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.4s ease; }
+        .product-box:hover .image img { transform: scale(1.1); }
+
+        /* z-index: 20 para nasa ibabaw ng OUT OF STOCK overlay ang icons (heart pwede pa ring pindutin) */
+        .product-box .image .icons { position: absolute; bottom: -60px; left: 0; right: 0; display: flex; transition: bottom 0.3s ease; z-index: 20; }
+        .product-box:hover .image .icons { bottom: 0; }
+        .product-box .image .icons a { height: 45px; line-height: 45px; background: var(--yellow); color: var(--dark); text-align: center; cursor: pointer; flex: 1; font-size: 16px; transition: 0.3s; }
+        .product-box .image .icons .cart-btn { flex: 2; font-size: 14px; font-weight: 700; font-family: inherit; border: none; text-transform: capitalize; }
+        .product-box .image .icons a:hover { background: var(--dark); color: #fff; }
+
+        .product-content { padding: 15px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-content h3 { font-size: 18px; color: var(--text); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-content .desc { font-size: 12px; color: var(--gray); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+        .product-content .price { font-size: 20px; color: var(--main-color); font-weight: 700; }
+        .product-content .price span { font-size: 13px; color: #999; font-weight: 500; text-decoration: line-through; margin-right: 5px; }
+
+        /* ================= CUSTOMIZATION MODAL ================= */
+        .customize-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 9999; }
+        .customize-overlay.active { display: flex; }
+
+        .customize-box { background: #fff; width: 90%; max-width: 550px; border-radius: 20px; display: flex; flex-direction: column; max-height: 90vh; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); animation: popIn 0.3s ease; }
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .customize-header { position: relative; padding: 20px; background: #fdfaf5; border-bottom: 1px solid #eee; }
+        .customize-close { position: absolute; top: 15px; right: 15px; background: #f5f5f5; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .customize-close:hover { background: #e74c3c; color: #fff; }
+        .customize-title-area { display: flex; align-items: center; gap: 15px; }
+        .customize-title-area img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; background: #fff; border: 1px solid #eee; }
+        .customize-title-area h2 { font-size: 22px; color: #161515; margin-bottom: 5px; }
+        .customize-title-area p { font-size: 13px; color: #777; margin-bottom: 5px; }
+        .customize-title-area h3 { font-size: 18px; color: #CEB180; }
+
+        .customize-body { padding: 20px; overflow-y: auto; flex: 1; }
+        .cz-group { margin-bottom: 25px; }
+        .cz-group h4 { font-size: 13px; color: #777; margin-bottom: 10px; letter-spacing: 1px; }
+        .cz-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cz-btn { flex: 1; min-width: 80px; padding: 12px; border: 1px solid #ddd; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: #333; cursor: pointer; transition: 0.3s; text-align: center; }
+        .cz-btn.active { border-color: var(--yellow); background: #FFF8DC; color: #161515; }
+
+        .addons-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .addon-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .addon-item.active { border-color: var(--yellow); background: #FFF8DC; }
+        .addon-item span { font-size: 13px; font-weight: 600; }
+        .addon-item small { color: #CEB180; font-weight: 700; }
+
+        .customize-footer { padding: 20px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 15px; align-items: center; }
+        .cz-qty { display: flex; align-items: center; background: #fafafa; border: 1px solid #ddd; border-radius: 30px; overflow: hidden; }
+        .cz-qty button { width: 40px; height: 45px; border: none; background: transparent; font-size: 20px; cursor: pointer; color: #333; }
+        .cz-qty span { font-weight: 700; padding: 0 10px; }
+        .cz-add-btn { flex: 1; padding: 15px; background: var(--yellow); color: #161515; border: none; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .cz-add-btn:hover { background: #CEB180; }
+
+        /* CART MODAL */
+        .cart-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(22, 21, 21, .75); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: .3s; }
+        .cart-modal-overlay.active { opacity: 1; visibility: visible; }
+        .cart-modal { background: #fff; width: 100%; max-width: 500px; border-radius: 20px; max-height: 80vh; display: flex; flex-direction: column; border-top: 6px solid yellow; transform: scale(.9); transition: .3s; }
+        .cart-modal-overlay.active .cart-modal { transform: scale(1); }
+        .cart-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; border-bottom: 1px solid #eee; }
+        .cart-modal-header h2 { font-size: 20px; display: flex; align-items: center; gap: 10px; color: #333; }
+        .cart-close { background: none; border: none; font-size: 26px; cursor: pointer; color: #999; }
+        .cart-items { padding: 20px 25px; overflow-y: auto; flex: 1; }
+        .cart-empty { text-align: center; color: #999; padding: 40px 0; }
+        .cart-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; flex-wrap: wrap; }
+        .cart-item-info { flex: 1; min-width: 120px; }
+        .cart-item-info strong { display: block; font-size: 14px; color: #333; }
+        .cart-item-info span { font-size: 12px; color: #999; }
+        .cart-item-qty { display: flex; align-items: center; gap: 8px; }
+        .cart-item-qty button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #CEB180; background: #fff; color: #CEB180; cursor: pointer; font-weight: 700; }
+        .cart-item-sub { font-weight: 700; color: #333; font-size: 14px; min-width: 70px; text-align: right; }
+        .cart-item-remove { background: none; border: none; color: #e74c3c; font-size: 18px; cursor: pointer; padding: 5px; }
+        .cart-footer { padding: 20px 25px; border-top: 1px solid #eee; background: #fafafa; border-radius: 0 0 20px 20px; }
+        .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 16px; }
+        .cart-total strong { font-size: 22px; color: #CEB180; }
+        .btn-checkout { width: 100%; padding: 14px; background: #161515; color: #fff; border: none; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; }
+
+        /* ================= LOGOUT MODAL ================= */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(22, 21, 21, .75); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; visibility: hidden; transition: .3s; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: #fff; width: 90%; max-width: 400px; border-radius: 2rem; padding: 4rem 3rem 3rem; border-top: .6rem solid var(--yellow); transform: scale(.9); transition: .3s; text-align: center; position: relative; }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .modal-icon-wrapper { display: flex; align-items: center; justify-content: center; width: 8rem; height: 8rem; margin: 0 auto 2rem; border-radius: 50%; background: #161515; color: #f39c12; font-size: 3.5rem; border: .3rem dashed #f39c12; }
+        .modal-box h2 { font-size: 2.5rem; color: var(--text); margin-bottom: 1rem; font-weight: 700; }
+        .modal-box p { font-size: 1.6rem; color: #777; margin-bottom: 2.5rem; line-height: 1.5; }
+        .modal-buttons { display: flex; gap: 1.2rem; flex-direction: column; }
+        .modal-btn { display: block; width: 100%; padding: 1.3rem; border-radius: 5rem; font-size: 1.6rem; font-weight: 600; cursor: pointer; text-align: center; transition: 0.2s; }
+        .btn-outline { background: transparent; border: 0.2rem solid var(--text); color: var(--text); }
+        .btn-outline:hover { background: #f5f5f5; }
+        .btn-dark { background: var(--text); color: #fff; border: 0.2rem solid var(--text); }
+        .btn-dark:hover { background: #333; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 991px) {
+            html { font-size: 55%; }
+            header.cust-header { padding: 2rem; }
+            section { padding: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            header .fa-bars { display: block; }
+            header .cust-nav { position: absolute; top: 100%; left: 0; right: 0; background: #333; border-top: .1rem solid rgba(255, 255, 255, 0.1); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); flex-direction: column; padding: 1rem; transition: clip-path 0.3s ease; }
+            header #toggler:checked ~ .cust-nav { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            header .cust-nav a { margin: 1.5rem; padding: 1.5rem; background: #141313; border: .1rem solid rgba(0, 0, 0, 0.1); display: block; text-align: center; width: 100%; justify-content: center; }
+
+            .product-container { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+            .addons-list { grid-template-columns: 1fr; }
+            .menu-toolbar { flex-direction: column; align-items: stretch; }
+            .search-wrapper { max-width: 100%; }
+            .sort-wrapper { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="cust-header">
+        <input type="checkbox" id="toggler">
+        <label for="toggler" class="fas fa-bars"></label>
+
+        <a href="customer_dashboard.php" class="logo">Kylyn <span>Cafe</span></a>
+        
+        <nav class="cust-nav">
+            <a href="menu.html" class="active"><i class='bx bx-coffee'></i> Menu</a>
+            <a href="customer_orders.php"><i class='bx bx-receipt'></i> My Orders</a>
+            
+            <!-- WISHLIST BADGE -->
+            <a href="wishlist.php">
+                <i class='bx bx-heart'></i> Wishlist 
+                <span id="nav-wish-badge" class="nav-badge" style="display:none;">0</span>
+            </a>
+
+            <!-- MESSAGES BADGE -->
+            <a href="customer_messages.php">
+                <i class='bx bx-message-dots'></i> Messages 
+                <span id="msgBadge" class="nav-badge" style="display:none;">0</span>
+            </a>
+            
+            <a href="customer_profile.php"><i class='bx bx-user'></i> Profile</a>
+        </nav>
+
+        <div class="cust-actions">
+            <a href="customer_cart.php" class="cart-icon" id="cartBtn">
+                <i class='bx bx-cart'></i>
+                <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </a>
+            
+            <!-- 🔧 LOGOUT BUTTON NA -->
+            <button class="logout-btn" onclick="openLogoutModal()" title="Logout">
+                <i class='bx bx-exit'></i>
+            </button>
+        </div>
+    </header>
+
+    <a href="customer_dashboard.php" class="back-btn"><i class='bx bx-arrow-back'></i> Back to Home</a>
+
+    <section class="menu-section" id="menu">
+        <h2 id="menuTitle">Full Menu</h2>
+
+        <!-- CATEGORY TABS -->
+        <div class="category-tabs" id="categoryTabs">
+            <a href="menu.html?category=all">All</a>
+            <a href="menu.html?category=Promos" class="promo-tab"><i class='bx bxs-hot'></i> Promos</a>
+        </div>
+
+        <!-- ================= SEARCH & SORT TOOLBAR ================= -->
+        <div class="menu-toolbar">
+            <div class="search-wrapper">
+                <i class='bx bx-search'></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search product name or description..." autocomplete="off">
+                <button class="search-clear" id="searchClear" title="Clear search"><i class='bx bx-x'></i></button>
+            </div>
+
+            <div class="sort-wrapper">
+                <label for="sortSelect"><i class='bx bx-sort-alt-2'></i> Sort:</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="default">Default</option>
+                    <option value="name-asc">Name (A → Z)</option>
+                    <option value="name-desc">Name (Z → A)</option>
+                    <option value="price-asc">Price (Low → High)</option>
+                    <option value="price-desc">Price (High → Low)</option>
+                    <option value="discount">Biggest Discount</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- RESULTS INFO -->
+        <div class="results-info" id="resultsInfo" style="display:none;"></div>
+
+        <div class="product-container" id="menuGrid"></div>
+    </section>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-modal-header">
+                <h2><i class='bx bx-cart'></i> Your Cart</h2>
+                <button class="cart-close" id="cartClose"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="cart-items" id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
+            <div class="cart-footer" id="cartFooter" style="display:none;">
+                <div class="cart-total"><span>Total:</span> <strong id="cartTotal">₱0.00</strong></div>
+                <button class="btn-checkout" id="checkoutBtn"><i class='bx bx-check'></i> Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMIZATION MODAL -->
+    <div class="customize-overlay" id="customizeModal">
+        <div class="customize-box">
+            <div class="customize-header">
+                <button class="customize-close" onclick="closeCustomize()"><i class='bx bx-x'></i></button>
+                <div class="customize-title-area">
+                    <img id="czImg" src="" alt="Product">
+                    <div>
+                        <h2 id="czName">Product Name</h2>
+                        <p id="czDesc">Description</p>
+                        <h3 id="czPrice">₱0.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customize-body">
+                <div class="cz-group" id="group-serving" style="display:none;">
+                    <h4>SERVING TYPE</h4>
+                    <div class="cz-options">
+                        <button class="cz-btn active" onclick="selectOption(this, 'Iced')"><i class='bx bx-drink'></i> Iced</button>
+                        <button class="cz-btn" onclick="selectOption(this, 'Hot')"><i class='bx bx-coffee'></i> Hot</button>
+                    </div>
+                </div>
+
+                <div class="cz-group" id="group-size">
+                    <h4>SIZE</h4>
+                    <div class="cz-options">
+                        <button class="cz-btn active" onclick="selectOption(this, 'Small')">Small<br><small>₱0.00</small></button>
+                        <button class="cz-btn" onclick="selectOption(this, 'Medium')">Medium<br><small>+₱20</small></button>
+                        <button class="cz-btn" onclick="selectOption(this, 'Large')">Large<br><small>+₱40</small></button>
+                    </div>
+                </div>
+
+                <div class="cz-group" id="group-sugar" style="display:none;">
+    <h4>SUGAR AMOUNT</h4>
+    <div style="display:flex; align-items:center; gap:12px;">
+        <input type="range" id="sugarRange" min="0" max="50" step="1" value="0"
+               style="flex:1; accent-color:#CEB180; height:6px; cursor:pointer;">
+        <span id="sugarVal" style="font-weight:700; color:#CEB180; min-width:48px; text-align:right;">0g</span>
+    </div>
+    <small id="sugarHint" style="display:block; margin-top:8px; color:#999; font-size:12px; font-style:italic;"></small>
+</div>
+
+                <div class="cz-group">
+                    <h4>ADD-ONS (Optional)</h4>
+                    <div class="addons-list" id="addonsContainer"></div>
+                </div>
+            </div>
+
+            <div class="customize-footer">
+                <div class="cz-qty">
+                    <button onclick="changeCzQty(-1)">−</button>
+                    <span id="czQty">1</span>
+                    <button onclick="changeCzQty(1)">+</button>
+                </div>
+                <button class="cz-add-btn" onclick="confirmAddToCart()">Add to Cart • ₱<span id="czTotal">0.00</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔧 LOGOUT MODAL -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-box">
+            <button class="modal-close-btn" onclick="closeLogoutModal()" style="position: absolute; top: 1.5rem; right: 1.8rem; font-size: 2.5rem; color: #bbb; cursor: pointer; background: none;"><i class='bx bx-x'></i></button>
+            
+            <div class="modal-icon-wrapper">
+                <i class='bx bx-error'></i>
+            </div>
+            
+            <h2>Confirm Logout</h2>
+            <p>Are you sure you want to log out of your account?</p>
+            
+            <div class="modal-buttons">
+                <button onclick="closeLogoutModal()" class="modal-btn btn-outline">Cancel</button>
+                <a href="logout.php" class="modal-btn btn-dark">Yes, Log Out</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="notification.js"></script>
+    <script src="menu.js"></script>
+    
+    <!-- 🔧 LOGOUT MODAL LOGIC -->
+    <script>
+        function openLogoutModal() { document.getElementById('logoutModal').classList.add('active'); }
+        function closeLogoutModal() { document.getElementById('logoutModal').classList.remove('active'); }
+        
+        // Isara kapag pinindot sa labas
+        document.getElementById('logoutModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLogoutModal();
+        });
+    </script>
+</body>
+</html>

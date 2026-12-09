@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in - Kylyn Café</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="notification.css">
+    <style>
+        .loader-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #eee; display: flex; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity .5s ease, visibility .5s ease;
+        }
+        .loader-overlay.hide { opacity: 0; visibility: hidden; }
+
+        .loader { width: 100px; height: 100px; position: relative; animation: shake 3s infinite ease-in-out; }
+        .cup {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 30px; background-color: #5b4022cb; border: 1px solid #2e2e2e;
+            border-radius: 3px 3px 10px 10px; z-index: 1; animation: cupPulse 6s infinite ease-in-out;
+        }
+        .cup::before {
+            content: ""; position: absolute; bottom: -5px; width: calc(100% - 2px); height: 6px;
+            background: #5b4022cb; border: 1px solid #2e2e2e; border-top: none;
+            border-radius: 50%; z-index: -1; animation: cupPulse 6s infinite ease-in-out;
+        }
+        .cup::after {
+            content: ""; position: absolute; top: -2px; left: 1px; width: calc(100% - 2px);
+            height: 4px; background: #da8920ca; border: 1px solid #2e2e2e;
+            border-radius: 50%; animation: coffeeGlow 6s infinite ease-in-out;
+        }
+        .cup-handle {
+            position: absolute; top: 5px; right: -10px; width: 10px; height: 15px;
+            border: 2px solid #2e2e2e; border-left: none; border-radius: 0 10px 10px 0; background: transparent;
+        }
+        .smoke {
+            position: absolute; bottom: 100%; left: 50%; width: 10px; height: 25px;
+            background: rgba(72, 67, 67, 0.501); border-radius: 50%;
+            transform: translateX(-50%); animation: rise 3s infinite ease-in-out; filter: blur(8px);
+        }
+        .smoke.one { animation-delay: 0s; }
+        .smoke.two { animation-delay: 0.8s; }
+        .smoke.three { animation-delay: 1.6s; }
+        .load {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            font-size: 12px; color: #2e2e2e; opacity: 0.6;
+        }
+        @keyframes rise {
+            0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; }
+            30% { opacity: 0.7; } 60% { opacity: 0.4; }
+            100% { transform: translate(-50%, -120px) scale(1); opacity: 0; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) translateY(0) rotate(0); }
+            25% { transform: translateX(-4px) translateY(-2px) rotate(-2deg); }
+            50% { transform: translateX(0) translateY(0) rotate(0); }
+            75% { transform: translateX(4px) translateY(-2px) rotate(2deg); }
+        }
+        @keyframes cupPulse {
+            0%, 100% { background-color: #5b4022cb; }
+            50% { background-color: #f5f5f5bd; }
+        }
+        @keyframes coffeeGlow {
+            0%, 100% { background: #da8920ca; }
+            50% { background: #fed197d5; }
+        }
+
+        /* ===== TINANGGAL ANG ICONS SA TAAS =====
+           Hindi binura sa HTML (itinago lang) para hindi masira ang login.js na gumagamit sa kanila */
+        .form-icon { display: none !important; }
+
+        /* ===== FORGOT PASSWORD: nasa ilalim ng password field ===== */
+        .forgot-row { display: flex; justify-content: flex-end; margin: -4px 0 14px; }
+        .forgot-row a { font-size: 13px; font-weight: 500; color: #b89d6f; text-decoration: none; transition: .2s; }
+        .forgot-row a:hover { color: #8a6d3b; text-decoration: underline; }
+        .login-container .form-bottom-links { justify-content: center; }
+
+        /* ===== ERROR: namumula ang field na kulang ===== */
+        .input-box.error .input-field {
+            border-color: #e74c3c !important;
+            background-color: rgba(231, 76, 60, .08) !important;
+            color: #c0392b;
+        }
+        .input-box.error label,
+        .input-box.error .toggle-password,
+        .input-box.error .select-arrow { color: #e74c3c !important; }
+        .input-box.shake { animation: fieldShake .35s ease; }
+        @keyframes fieldShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader">
+            <div class="cup">
+                <div class="cup-handle"></div>
+                <div class="smoke one"></div>
+                <div class="smoke two"></div>
+                <div class="smoke three"></div>
+            </div>
+            <div class="load">Loading...</div>
+        </div>
+    </div>
+
+
+    <div class="form-container">
+        <div class="fluid-container">
+            <img src="./945605179_29948111778209410_8825013441782868199_n.png   " id="fluid" class="fluid-1">
+        </div>
+
+        <!-- LOGIN -->
+        <div class="login-container">
+            <div class="form-icon">
+                <i class="bx bx-log-in-circle icon-1"></i>
+                <i class="bx bx-user-plus icon-2" id="register-icon-btn"></i>
+            </div>
+            <div class="form-title">
+                <span>Welcome <br> Back</span>
+            </div>
+            <div>
+                <div class="input-box">
+                    <input type="text" id="email" class="input-field" autocomplete="off" required>
+                    <label for="email">Email</label>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="password" class="input-field" autocomplete="off" required>
+                    <label for="password">Password</label>
+                    <i class='bx bx-show toggle-password' data-target="password"></i>
+                </div>
+                <div class="forgot-row">
+                    <a href="#" id="forgot-btn">Forgot password?</a>
+                </div>
+            </div>
+            <div class="input-box">
+                <button class="input-submit" id="signInBtn" type="button">
+                    <span>Sign In</span><i class="bx bx-arrow-back"></i>
+                </button>
+            </div>
+            <div class="form-bottom-links">
+                <a href="#" id="register-btn">Don't have an account? Sign-up</a>
+            </div>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="register-container">
+            <div class="form-icon">
+                <i class="bx bx-user-plus icon-1"></i>
+                <i class="bx bx-log-in-circle icon-2" id="login-icon-btn"></i>
+            </div>
+            <div class="form-title">
+                <span>Create Account <br> Now</span>
+            </div>
+            <div>
+                <div class="input-box">
+                    <input type="text" id="user" class="input-field" autocomplete="off" required>
+                    <label for="user">Username</label>
+                </div>
+                <div class="input-box">
+                    <input type="text" id="reg-email" class="input-field" autocomplete="off" required>
+                    <label for="reg-email">Email</label>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="reg-password" class="input-field" autocomplete="off" required>
+                    <label for="reg-password">Password</label>
+                    <i class='bx bx-show toggle-password' data-target="reg-password"></i>
+                </div>
+                <div class="input-box select-box">
+                    <select id="reg-address" class="input-field select-field" required>
+                        <option value="" disabled selected hidden></option>
+                        <option value="San Isidro">San Isidro</option>
+                        <option value="Kasiglahahan">Kasiglahahan</option>
+                        <option value="Double L">Double L</option>
+                        <option value="EastWood">EastWood</option>
+                    </select>
+                    <label for="reg-address">Address</label>
+                    <i class='bx bx-chevron-down select-arrow'></i>
+                </div>
+                <p class="address-note">
+                    <i class='bx bx-info-circle'></i>
+                    Only these areas are accepted — free delivery is available here.
+                </p>
+            </div>
+            <div class="input-box">
+                <button class="input-submit" id="signUpBtn" type="button">
+                    <span>Sign Up</span><i class="bx bx-arrow-back"></i>
+                </button>
+            </div>
+            <div class="form-bottom-links">
+                <a href="#" id="login-btn">Sign in</a>
+                <a href="#">Terms & Policy</a>
+            </div>
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div class="forgot-container">
+            <div class="form-icon">
+                <i class="bx bx-key icon-1"></i>
+                <i class="bx bx-log-in-circle icon-2" id="forgot-login-icon-btn"></i>
+            </div>
+            <div class="form-title">
+                <span>Reset Your <br> Password</span>
+            </div>
+            <div>
+                <div class="input-box">
+                    <input type="text" id="forgot-email" class="input-field" autocomplete="off" required>
+                    <label for="forgot-email">Enter your Email</label>
+                </div>
+            </div>
+            <div class="input-box">
+                <button class="input-submit" id="forgotSubmit" type="button">
+                    <span>Send Reset Link</span><i class="bx bx-arrow-back"></i>
+                </button>
+            </div>
+            <div class="form-bottom-links">
+                <a href="#" id="back-to-login-btn">Back to Sign in</a>
+                <a href="#" id="forgot-register-btn">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="./login.js">
+    </script>
+
+    <script src="notification.js"></script>
+
+    <!-- ===== VALIDATION: namumula ang field na kulang imbes na popup ===== -->
+    <script>
+    (function () {
+        // Aling fields ang required sa bawat button
+        const REQUIRED = {
+            signInBtn:    ['email', 'password'],
+            signUpBtn:    ['user', 'reg-email', 'reg-password', 'reg-address'],
+            forgotSubmit: ['forgot-email']
+        };
+        // Aling form ang aktibo (para sa Enter key)
+        const FORM_BTN = {
+            'login-container': 'signInBtn',
+            'register-container': 'signUpBtn',
+            'forgot-container': 'forgotSubmit'
+        };
+
+        function boxOf(el) { return el.closest('.input-box'); }
+
+        // true = kumpleto lahat; false = may kulang (pinula na)
+        function validate(btnId) {
+            let firstEmpty = null;
+            (REQUIRED[btnId] || []).forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const empty = !el.value || !String(el.value).trim();
+                const box = boxOf(el);
+                if (box) {
+                    box.classList.toggle('error', empty);
+                    if (empty) {
+                        box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+                        setTimeout(() => box.classList.remove('shake'), 400);
+                    }
+                }
+                if (empty && !firstEmpty) firstEmpty = el;
+            });
+            if (firstEmpty) { firstEmpty.focus(); return false; }
+            return true;
+        }
+
+        // Capture phase: nauuna ito sa login.js, kaya hindi na lalabas ang popup kapag may kulang
+        document.addEventListener('click', e => {
+            const btn = e.target.closest('#signInBtn, #signUpBtn, #forgotSubmit');
+            if (!btn) return;
+            if (!validate(btn.id)) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Enter') return;
+            const form = e.target.closest && e.target.closest('.login-container, .register-container, .forgot-container');
+            if (!form) return;
+            const btnId = FORM_BTN[[...form.classList].find(c => FORM_BTN[c])];
+            if (btnId && !validate(btnId)) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+
+        // Mawawala ang pula kapag nag-type / pumili na
+        document.querySelectorAll('.input-field').forEach(el => {
+            const clear = () => { const b = boxOf(el); if (b) b.classList.remove('error'); };
+            el.addEventListener('input', clear);
+            el.addEventListener('change', clear);
+        });
+    })();
+    </script>
+    <script>
+         window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loaderOverlay').classList.add('hide');
+            }, 1200);
+        });
+    </script>
+</body>
+</html>

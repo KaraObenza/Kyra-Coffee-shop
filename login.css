@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    --main-color: #CEB180;
+    --light-yellow: rgb(255, 250, 160);
+    --yellow: yellow;
+    --black: #161515;
+    --dark-gray: #333;
+    --bg-color: #eee;
+    --white-color: #FFFFFF;
+}
+
+*{ margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; min-height: 100dvh; padding: 20px;
+    background: var(--bg-color); overflow: hidden;
+}
+
+.form-container {
+    position: relative; width: 350px; height: 740px;
+    background: var(--white-color); border-radius: 30px;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,0.15); overflow: hidden;
+}
+
+.fluid-container { position: relative; top: 0; left: 0; }
+.fluid-container .fluid-1 {
+    position: absolute; top: -60px; left: -55px; width: 300px;
+    transform: rotate(90deg) scale(1); z-index: 1;
+}
+
+.login-container, .register-container, .forgot-container {
+    position: absolute; display: flex; flex-direction: column;
+    justify-content: space-between; width: 100%; height: 740px;
+    padding: 30px; transition: left 1s; transition-delay: 800ms;
+}
+
+.register-container { left: 100%; }
+.forgot-container { left: 100%; opacity: 0; transition: left 1s, opacity 1s; transition-delay: 800ms; }
+
+.form-icon, .form-title, .input-box { z-index: 5; }
+.form-icon { display: flex; justify-content: space-between; }
+.form-icon i { font-size: 26px; cursor: pointer; transition: .3s; }
+.form-icon .icon-1 { color: var(--white-color); }
+.form-icon .icon-2 { color: var(--main-color); }
+.form-icon i:hover { color: var(--yellow); transform: scale(1.15); }
+
+/* mas malaking margin para bumaba ang form at hindi tumama sa blob */
+.form-title { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 70px; color: var(--dark-gray); }
+
+.input-box { position: relative; display: flex; flex-direction: column; margin: 18px 0; font-weight: 1000; }
+
+.input-field {
+    font-size: 16px; width: 100%; height: 50px; padding-top: 10px;
+    background: transparent; border: none; border-bottom: 1px solid var(--main-color);
+    outline: none; color: var(--dark-gray);
+}
+
+.input-field:focus, .input-field:valid { border-bottom: 2px solid var(--yellow); }
+
+.input-box label {
+    position: absolute; top: 50%; left: 0; transform: translateY(-50%);
+    font-weight: 10000; color: var(--main-color); transition: all .3s ease; pointer-events: none;
+}
+
+.input-field:focus ~ label, .input-field:valid ~ label {
+    top: -5%; transform: translateY(-15%); font-size: 14px; color: var(--dark-gray);
+}
+
+.input-submit {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+
+    width: 100%; height: 50px; font-size: 15px; font-weight: 600;
+    background-color: var(--dark-gray); color: var(--white-color);
+    border: none; border-radius: 5rem; cursor: pointer; transition: .3s;
+}
+
+.bx-arrow-back { transform: rotate(180deg); }
+.input-submit:hover { gap: 15px; background-color: var(--yellow); color: var(--dark-gray); }
+
+.form-bottom-links { display: flex; justify-content: space-between; }
+.form-bottom-links a { font-weight: 500; color: var(--main-color); transition: .3s; }
+.form-bottom-links a:hover { color: var(--yellow); text-decoration: underline; }
+
+/* SELECT / DROPDOWN */
+.select-box { position: relative; }
+.select-field { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 30px; }
+.select-field:invalid { color: transparent; }
+.select-field option { color: #333; background: #fff; }
+.select-arrow {
+    position: absolute; right: 8px; top: 50%;
+    transform: translateY(-50%); font-size: 20px;
+    color: var(--main-color); pointer-events: none; transition: .3s;
+}
+.select-field:focus ~ .select-arrow { color: var(--yellow); transform: translateY(-50%) rotate(180deg); }
+
+.address-note {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 11.5px; line-height: 1.4; color: var(--main-color);
+    background: rgba(206, 177, 128, 0.12); padding: 8px 10px;
+    border-radius: 8px; border-left: 3px solid var(--main-color);
+    margin-top: -10px; margin-bottom: 5px;
+}
+.address-note i { font-size: 14px; color: var(--main-color); flex-shrink: 0; margin-top: 1px; }
+
+#fluid.fluid-animate{ animation: scale .8s ease alternate 2; z-index: 100; }
+@keyframes scale {
+    from { transform: rotate(90deg) scale(1); }
+    to { transform: rotate(90deg) scale(6); }
+}
+
+/* ================= SHOW/HIDE PASSWORD ================= */
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--main-color);
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 6;
+}
+
+.toggle-password:hover {
+    color: var(--yellow);
+}
+
+/* para hindi mag-overlap yung text sa icon */
+.input-box .input-field[type="password"],
+.input-box .input-field[type="text"] {
+    padding-right: 40px;
+}
+
+@media (max-width: 768px) {
+    .form-container { width: 340px; height: 700px; }
+    .login-container, .register-container, .forgot-container { height: 700px; padding: 25px; }
+    .form-title { font-size: 20px; margin-bottom: 60px; }
+    .input-field { font-size: 15px; height: 45px; }
+    .input-submit { height: 45px; font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 10px; align-items: flex-start; padding-top: 20px; overflow-y: auto; }
+    .form-container { width: 100%; max-width: 340px; height: auto; min-height: 680px; border-radius: 24px; }
+    .login-container, .register-container, .forgot-container {
+        position: relative; left: 0 !important; height: auto; min-height: 680px;
+        padding: 25px 20px; transition: opacity .5s ease;
+    }
+    .register-container, .forgot-container { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+    .register-container.active, .forgot-container.active { position: relative; opacity: 1; pointer-events: auto; }
+    .login-container:not(.active) { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+    .form-title { font-size: 18px; margin-bottom: 50px; }
+    .input-box { margin: 15px 0; }
+    .input-field { font-size: 14px; height: 42px; }
+    .input-submit { height: 42px; font-size: 13px; }
+    .form-bottom-links a { font-size: 13px; }
+    .form-icon i { font-size: 22px; }
+}
+
+@media (max-width: 360px) {
+    .form-container { min-height: 640px; }
+    .login-container, .register-container, .forgot-container { min-height: 640px; padding: 20px 15px; }
+    .form-title { font-size: 16px; margin-bottom: 45px; }
+    .input-field { font-size: 13px; height: 40px; }
+    .input-submit { height: 40px; font-size: 12px; }
+}
